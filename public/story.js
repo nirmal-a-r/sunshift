@@ -39,7 +39,7 @@ $('about').onclick = () => {
     stop();
     $('modal').className = 'projectInfo';
     $('modal').style.background = '#fffdf1';
-    $('slide').innerHTML = '<small>ENERGY CONSERVATION DAY · AMRITA ETTIMADAI</small><h2>Meet Sunshift.</h2><p>Built by Nirmal, Dheeraj and Meera S Raj from AID-A.</p><p>This student simulation uses synthetic hourly data. The 92-day test measures grid electricity used for pumping. Campus savings still need a field trial.</p><a href="https://github.com/nirmal-a-r/sunshift" target="_blank" rel="noopener">Source code ↗</a> &nbsp; <a href="https://github.com/nirmal-a-r/sunshift/blob/main/docs/guide.pdf" target="_blank" rel="noopener">Study guide ↗</a>';
+    $('slide').innerHTML = '<small>ENERGY CONSERVATION DAY · AMRITA ETTIMADAI</small><h2>Meet Sunshift.</h2><p>Built by Nirmal, Dheeraj, Meera and Jaswanth from AID-A.</p><p>This student simulation uses synthetic hourly data. The 92-day test measures grid electricity used for pumping. Campus savings still need a field trial.</p><a href="https://github.com/nirmal-a-r/sunshift" target="_blank" rel="noopener">Source code ↗</a> &nbsp; <a href="https://github.com/nirmal-a-r/sunshift/blob/main/docs/guide.pdf" target="_blank" rel="noopener">Study guide ↗</a>';
     $('modal').showModal();
 };
 function show(i) {
@@ -49,7 +49,7 @@ function show(i) {
     if (i === 0)
         tag = 'The challenge';
     $('modal').className = 'story tone' + i % 5 + (i === 0 ? ' introStory' : '');
-    $('slide').innerHTML = '<div class="progress">' + list.map((_, j) => '<button aria-label="Slide ' + (j + 1) + '" data-j="' + j + '" class="' + (j <= i ? 'lit' : '') + '"></button>').join('') + '</div><div class="storytop">SUNSHIFT &nbsp; / &nbsp; AID-A &nbsp; · &nbsp; ' + (i + 1) + ' / ' + list.length + '</div><div class="spread"><div><small>' + tag.toUpperCase() + '</small><h2>' + title + '</h2><p>' + desc + '</p>' + (i === 0 || i === list.length - 1 ? '<div class="byline"><b>AID-A</b> Nirmal · Dheeraj · Meera S Raj</div>' : '') + '</div><div class="graphic">' + art + '</div></div><div class="line"><button id="left">' + (i ? '← Back' : 'Close') + '</button><button id="jump">' + (i === 8 ? '92-day test' : i === 7 ? 'Try low tank' : 'Open planner') + '</button><button class="black" id="right">' + (i == list.length - 1 ? 'Finish' : 'Next →') + '</button></div>';
+    $('slide').innerHTML = '<div class="progress">' + list.map((_, j) => '<button aria-label="Slide ' + (j + 1) + '" data-j="' + j + '" class="' + (j <= i ? 'lit' : '') + '"></button>').join('') + '</div><div class="storytop">SUNSHIFT &nbsp; / &nbsp; AID-A &nbsp; · &nbsp; ' + (i + 1) + ' / ' + list.length + '</div><div class="spread"><div><small>' + tag.toUpperCase() + '</small><h2>' + title + '</h2><p>' + desc + '</p>' + (i === 0 || i === list.length - 1 ? '<div class="byline"><b>AID-A</b> Nirmal · Dheeraj · Meera · Jaswanth</div>' : '') + '</div><div class="graphic">' + art + '</div></div><div class="line"><button id="left">' + (i ? '← Back' : 'Close') + '</button><button id="jump">' + (i === 8 ? '92-day test' : i === 7 ? 'Try low tank' : 'Open planner') + '</button><button class="black" id="right">' + (i == list.length - 1 ? 'Finish' : 'Next →') + '</button></div>';
     $('slide').querySelectorAll('[data-j]').forEach(e => e.onclick = () => show(+e.dataset.j));
     $('left').onclick = () => i ? show(i - 1) : $('modal').close();
     $('right').onclick = () => i == list.length - 1 ? $('modal').close() : show(i + 1);
