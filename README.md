@@ -1,73 +1,68 @@
-# Sunshift
+# ☀️ Sunshift
 
 **Water can wait. Students can’t.**
 
-Sunshift explores when a campus pump should fill a water tank. Three models forecast rooftop solar production, building demand and water use. An hourly controller can move the next fill when clouds arrive or the tank runs low.
+### [▶ Open the live demo](https://sunshift-weld.vercel.app/) · [Try the planner](https://sunshift-weld.vercel.app/#/planner) · [See the 92-day test](https://sunshift-weld.vercel.app/#/lab)
 
-[Project Understanding](docs/guide.pdf) · [Explore the data](data/year.csv) · [Inspect the test results](data/evaluation.csv) · [Read the methodology](docs/methodology.md)
+One tank. Two hours of pumping. **16,000 litres a day.** Sunshift picks the hours when rooftop solar has power to spare, while keeping enough water in the tank for the morning rush.
 
-![Sunshift simulator showing the Ettimadai campus, rooftop panels and an interactive water tank](docs/preview.png)
+[![Open Sunshift — an interactive campus with rooftop panels, a water tower and a 24-hour timeline](docs/preview.png)](https://sunshift-weld.vercel.app/)
 
-## What changed in the simulation?
+**Nirmal · Dheeraj · Meera S Raj**  
+AID-A · Amrita Ettimadai · Energy Conservation Day
 
-Over 92 held-out days, the controller bought **29.1% less grid electricity for pumping than a noon timer**. Compared with the best fixed timer chosen on the training period, the saving was **11.2%**. All four schedules delivered 1,472 m³ using 1,104 kWh at the motor. The difference is how much of that electricity came from the grid.
+## Can we beat the noon timer?
 
-| Schedule | Pump grid energy | How it works |
+In a **92-day simulation**, Sunshift used **29.1% less grid electricity for pumping** than a noon timer. Against the strongest fixed timer chosen on training days, the saving was **11.2%**.
+
+All four schedules delivered **1,472 m³** of water and used **1,104 kWh** at the motor. Shifting the hours let rooftop solar cover more of that electricity.
+
+| Schedule | Grid electricity for pumping | How it picks the hours |
 | --- | ---: | --- |
-| Noon timer | 788.54 kWh | Runs from 12:00 to 14:00 every day |
-| Tuned timer | 629.44 kWh | Runs from 10:00 to 12:00 every day |
-| Day ahead | 575.75 kWh | Keeps the initial two-hour plan |
-| Hourly control | **558.83 kWh** | Replans after each new reading |
+| Noon timer | 788.54 kWh | Runs from noon to 2 pm |
+| Tuned timer | 629.44 kWh | Runs from 10 am to noon |
+| Day-ahead forecast | 575.75 kWh | Keeps the original two-hour plan |
+| **Sunshift** | **558.83 kWh** | Updates the plan every hour |
 
-The tuned timer beat hourly control on 13 days. The project is a student simulation inspired by Amrita Ettimadai. All hourly data is synthetic. Campus savings, water pressure and equipment suitability still require field measurements.
+The 10 am timer still won on 13 days. [Explore the daily results](data/evaluation.csv) to see where the simpler approach worked best. The hourly data is synthetic, so campus savings would need a field trial.
 
-## Try it locally
+## Give the planner a curveball
 
-Open [public/index.html](public/index.html) in a browser after downloading the repository. No API keys or installation are needed. The dashboard works offline. The optional About images and external references require internet access.
+1. **Follow the sun.** On the [home page](https://sunshift-weld.vercel.app/), press play or drag the timeline. Watch the rooftop output, tank level and pump status change.
+2. **Wake up to a low tank.** Choose **Everyone’s up. The tank’s low.** The first fill protects the morning reserve. The second can wait for sunshine.
+3. **Switch off the panels.** Pick **No solar** in the planner. The grid now supplies all 12 kWh. Open [Compare](https://sunshift-weld.vercel.app/#/results) to see what timing can still change.
+4. **Present the project.** Select **Play the story** on the home page for an 11-slide walkthrough. Use the arrow keys or swipe between slides.
 
-1. Play the 24-hour timeline. Watch the tank fill during the pumping window.
-2. Choose **Low tank** and disable separate runs. See why waiting until noon can break the reserve limit.
-3. Select **No solar**. With the panels offline, the pump draws its full 12 kWh from the grid.
-4. Visit **Forecast lab** to compare all four schedules, or **Play the story** for the 11-slide presentation.
+## How Sunshift picks a pumping hour
 
-## How it works
+**Forecast.** Three gradient-boosted tree models predict rooftop solar output, building electricity demand and water use. They train on the first 273 days of a simulated year. The final 92 days are reserved for testing.
 
-```mermaid
-flowchart TD
-    A[Weather and occupancy inputs] --> B[Three boosted tree models]
-    B --> C[Forecast solar, load and demand]
-    C --> D[Check candidate pumping hours]
-    E[Tank and power readings] --> D
-    D --> F{Feasible plan?}
-    F -->|Yes| G[Rank by grid energy and starts]
-    F -->|No| H[Pause for operator review]
-    G --> I[Simulate one hour]
-    I --> E
-```
+**Check the tank.** The pump moves 8 m³ per hour. The controller checks up to 276 possible pairs of hours against normal and early water demand. It rejects schedules that would take the tank outside 4–34 m³.
 
-The scheduler considers up to 276 pairs of hours a day. The simulated tank must stay between 4 and 34 m³. Each run hour moves 8 m³. The controller tests normal and early demand and checks how much water could be drawn during the next commitment. This advisory demo has no hardware connection.
+**Choose, then check again.** Model predictive control (MPC) ranks feasible schedules by grid electricity use, with a small penalty for an extra motor start. It acts on the next hour, reads the latest conditions and repeats. If no schedule passes, the planner pauses for review.
 
-## Reproduce the results
+[Interactive explanation](https://sunshift-weld.vercel.app/#/how) · [Project guide (PDF)](docs/guide.pdf) · [Methodology](docs/methodology.md) · [Hourly dataset](data/year.csv)
 
-Use Node.js 22 or newer from the repository root. The project has no third-party runtime dependencies. Training and benchmarking regenerate the model, report and CSV files.
+## Run it locally
+
+Download the repository, extract it and open [public/index.html](public/index.html) in a browser. The simulator and slides work offline without installation or API keys.
+
+### Reproduce the experiment
+
+Use Node.js 22 or newer from the repository root. The scripts have no third-party runtime dependencies. Training and benchmarking regenerate the model, report and CSV files.
 
 ```sh
 npm run train
 npm run benchmark
 npm test
 npm run test:sweep
-npm run bundle
 ```
 
-| Directory | Contents |
+For a portable copy, run `npm run bundle` and open `Sunshift-Campus.html`. For Vercel, import the repository root. [vercel.json](vercel.json) serves the `public` directory without environment variables.
+
+| Folder | What’s inside |
 | --- | --- |
-| [public](public) | Static website, controller, trained models, slides and artwork |
-| [scripts](scripts) | Training, evaluation, consistency tests and offline bundling |
+| [public](public) | Website, scheduler, trained models, slides and illustrations |
+| [scripts](scripts) | Model training, benchmarks, verification and offline bundling |
 | [data](data) | 8,760 hourly observations and 92 daily comparisons |
-| [docs](docs) | Illustrated guide, assumptions, references and preview |
-
-The trainer implements regularised gradient-boosted regression trees in JavaScript using the XGBoost squared-error objective. The first 273 days train the models. The final 92 days test them. See [methodology](docs/methodology.md) for assumptions and limitations.
-
-## Deploy
-
-Import this repository into Vercel using the repository root. The included configuration serves the `public` directory directly. No environment variables are needed. For a single-file demo, run `npm run bundle` and open `Sunshift-Campus.html`.
+| [docs](docs) | Project guide, assumptions, references and preview |
