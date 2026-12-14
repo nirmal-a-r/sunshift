@@ -1,0 +1,16 @@
+{
+  "name": "sunshift",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulated solar pump scheduling with hourly model predictive control",
+  "scripts": {
+    "test": "node scripts/verify.cjs",
+    "test:sweep": "node scripts/sweep.cjs",
+    "train": "node scripts/train.cjs",
+    "benchmark": "node scripts/benchmark.cjs",
+    "bundle": "node scripts/bundle.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
