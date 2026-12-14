@@ -8,7 +8,7 @@ One tank. Two hours of pumping. **16,000 litres a day.** Sunshift picks the hour
 
 [![Open Sunshift — an interactive campus with rooftop panels, a water tower and a 24-hour timeline](docs/preview.png)](https://sunshift-weld.vercel.app/)
 
-**Nirmal · Dheeraj · Meera S Raj**  
+**Nirmal · Dheeraj · Meera · Jaswanth**  
 AID-A · Amrita Ettimadai · Energy Conservation Day
 
 ## Can we beat the noon timer?
