@@ -4,7 +4,7 @@
 
 Sunshift explores when a campus pump should fill a water tank. Three models forecast rooftop solar production, building demand and water use. An hourly controller can move the next fill when clouds arrive or the tank runs low.
 
-[Open the study guide](docs/guide.pdf) · [Explore the data](data/year.csv) · [Inspect the test results](data/evaluation.csv) · [Read the methodology](docs/methodology.md)
+[Project Understanding](docs/guide.pdf) · [Explore the data](data/year.csv) · [Inspect the test results](data/evaluation.csv) · [Read the methodology](docs/methodology.md)
 
 ![Sunshift simulator showing the Ettimadai campus, rooftop panels and an interactive water tank](docs/preview.png)
 
