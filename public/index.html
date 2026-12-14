@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sunshift · Amrita Ettimadai</title><link rel="stylesheet" href="style.css">
+<meta name="description" content="Explore a day of solar-powered water pumping at Amrita Ettimadai. Compare hourly control with a fixed timer using a simulated year of campus demand.">
+<link rel="icon" href="icon.svg"></head><body class="atHome"><header><button id="brand" class="brand" aria-label="Sunshift home"><i></i>Sunshift</button><button id="menu" aria-expanded="false" aria-controls="navigation">Menu ☰</button><nav id="navigation" aria-label="Main"><button data-view="0">Planner</button><button data-view="1">Results</button><button data-view="2">Forecast lab</button><button data-view="3">How it works</button></nav><button class="black" id="present">▶ &nbsp; Present</button></header>
+<section id="home" aria-label="Sunshift overview">
+<div id="poster">
+<svg class="panorama" viewBox="0 0 800 740" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="panels" width="48" height="29" patternUnits="userSpaceOnUse"><path d="M0 0H48V29H0Z" fill="#3830ab" stroke="#ebe5ff" stroke-width="3"/><path d="M24 0V29M0 15H48" stroke="#9885fa" stroke-width="1.3"/></pattern>
+ <pattern id="arches" width="31" height="45" patternUnits="userSpaceOnUse"><rect width="31" height="45" fill="#ffda89"/><path d="M5 41V21a10.5 10.5 0 0 1 21 0V41Z" fill="#231949"/><path d="M8 41V21q0-7 10-10" fill="none" stroke="#f48047" stroke-width="3"/></pattern>
+ <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#492042" opacity=".26"/></pattern>
+ <path id="spark" d="M0-30Q2-2 23 0Q2 2 0 30Q-3 2-23 0Q-2-2 0-30"/>
+ <g id="leaf"><path d="M0 0Q-46-87-120-22L-87-33L-93-24L-70-30L-73-24Q-39-28 0 0Z"/></g>
+ <g id="tree" fill="#17152d"><path d="M-14 0Q-12-120 16-190Q-2-105 5 0Z"/><g transform="translate(16 -186)"><use href="#leaf"/><use href="#leaf" transform="rotate(41)"/><use href="#leaf" transform="rotate(-36)"/><use href="#leaf" transform="scale(-1 1)"/><use href="#leaf" transform="scale(-1 1) rotate(55)"/><use href="#leaf" transform="scale(-1 1) rotate(-47)"/></g></g>
+ <g id="puff"><path d="M0 49Q8 31 37 35C46-1 92 0 108 24Q143 12 149 39Q176 34 191 49Z" fill="#fffce7"/><path d="M31 58H93M115 58h22" stroke="#fffce7" stroke-width="4" stroke-linecap="round"/></g>
+ <g id="bush"><path d="M-68 7q-4-38 31-36q6-45 39-23q23-19 39 16q44-8 36 42Z"/></g>
+ <g id="daisy"><path d="M0 0C-55 6-38-38-10-12C-35-51 19-49 5-13C26-50 59-10 12-4C56-9 44 35 10 10C28 48-21 59-3 11C-30 49-53 2 0 0Z" fill="#fffad7"/><circle r="10" fill="#f85d27"/></g>
+ <clipPath id="cylinder"><path d="M-89-1V126C-89 158 89 158 89 126V-1Z"/></clipPath>
+ <filter id="paper"><feTurbulence baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<g class="sky-clouds"><g class="clouda"><use href="#puff" transform="translate(57 90) scale(.62)"/></g><g class="cloudb"><use href="#puff" transform="translate(640 60) scale(.94)"/></g></g>
+<g class="starset" fill="#1c1731"><use href="#spark" x="211" y="172"/><use href="#spark" transform="translate(234 150) scale(.42)"/><use href="#spark" transform="translate(625 207) scale(.74)"/><use href="#spark" transform="translate(349 46) scale(.63)"/></g>
+<g class="moon">
+<g fill="#fcfaac"><use href="#spark" x="548" y="134"/><use href="#spark" transform="translate(476 160) scale(.6)"/><use href="#spark" transform="translate(513 66) scale(.36)"/>
+<path d="M421 78A139 139 0 1 0 553 259A119 119 0 0 1 421 78" fill="#fff6b5"/>
+<path d="M316 212q12 19 28-3m28-6q13 18 27-2M352 239q21 26 43-3" fill="none" stroke="#19162c" stroke-width="7" stroke-linecap="round"/>
+<ellipse cx="310" cy="241" rx="14" ry="7" fill="#ff967e"/></g></g><g class="sunpos"><g transform="translate(428 229)">
+<g class="sunswing">
+<path d="M156.00 0.00L198.93 35.08L146.59 53.36L174.94 101.00L119.50 100.27L129.84 154.74L78.00 135.10L69.09 189.82L27.09 153.63L0.00 202.00L-27.09 153.63L-69.09 189.82L-78.00 135.10L-129.84 154.74L-119.50 100.27L-174.94 101.00L-146.59 53.36L-198.93 35.08L-156.00 0.00L-198.93 -35.08L-146.59 -53.36L-174.94 -101.00L-119.50 -100.27L-129.84 -154.74L-78.00 -135.10L-69.09 -189.82L-27.09 -153.63L-0.00 -202.00L27.09 -153.63L69.09 -189.82L78.00 -135.10L129.84 -154.74L119.50 -100.27L174.94 -101.00L146.59 -53.36L198.93 -35.08Z" fill="#ff682c"/>
+<circle r="145" fill="#ff832c"/><path d="M-142 29Q-61 195 119 83A145 145 0 0 1-142 29" fill="#ff5c25"/>
+<path d="M-142 29Q-61 195 119 83A145 145 0 0 1-142 29" fill="url(#dots)"/>
+</g>
+<g transform="rotate(-9) translate(-14 0)">
+<path d="M-131-41Q-80-50-12-37Q-4-34 8-39Q75-46 120-37V-22L109-17C104 57 22 47 13-5Q1-29-10-4C-21 50-103 49-112-13L-130-23Z" fill="#19162d"/>
+<g fill="#fff8e8"><path d="M-90-29H-77L-97-4L-101-16ZM-68-29H-62L-91 8L-94 2ZM58-29H72L36 15L28 6ZM81-29H88L48 19L42 18Z"/><use href="#spark" transform="translate(97 -32) scale(.8)"/></g>
+<path d="M-43 55C-15 108 55 95 69 44M-53 58l15-8M61 41l16 5" stroke="#19162d" stroke-width="8" fill="none" stroke-linecap="round"/>
+<g fill="#ff4b2c"><ellipse cx="-88" cy="45" rx="22" ry="10"/><ellipse cx="104" cy="39" rx="20" ry="10"/></g>
+</g></g></g>
+<g class="fly"><path d="M40 249q18-5 30 10q9-19 29-20M112 208q12 0 18 9q7-12 20-15M93 275q8-1 14 6q5-10 14-10" fill="none" stroke="var(--bird,#19162d)" stroke-width="4" stroke-linecap="round"/></g>
+<g class="clouda"><use href="#puff" transform="translate(163 296) scale(.97)"/></g>
+<g class="backhill"><path d="M-150 591L57 401L104 407L188 335L246 381L270 372L360 426L579 295L636 309L750 202L876 181L917 750H-150Z" fill="#9577ef"/>
+<path d="M-41 555L188 335L119 458L136 460L-1 576M526 377L750 202L711 274L723 280L598 433" fill="#b09aff"/>
+<path d="M-84 612L129 466L156 470L279 396L310 402L344 383L435 414L545 359L621 385L836 221V750H-86Z" fill="#5942cf"/>
+<path d="M-212 698L39 524L95 515L197 472L245 479L377 420L453 449L575 397L639 400L856 266V750H-212Z" fill="#36248f"/></g>
+<g fill="#1b193e"><use href="#bush" x="504" y="510"/><use href="#bush" x="650" y="495"/><use href="#bush" x="755" y="456"/><use href="#bush" x="82" y="572"/><use href="#bush" x="38" y="596"/></g>
+<use href="#tree" transform="translate(179 542) scale(.61)"/><use href="#tree" transform="translate(776 572) scale(-1.02 1.02)"/>
+<g transform="translate(136 403)">
+ <path fill="#ffb76c" d="M0 45H112V20H197V45H387V182H0Z"/>
+ <path fill="url(#arches)" d="M0 52H112V142H0ZM124 34H187V145H124ZM201 52H388V154H201Z"/>
+ <path fill="#f96430" d="M-9 39H110V53H-9ZM100 15H211V29H100ZM201 39H393V53H201ZM-6 92H111V100H-6ZM201 92H390V100H201Z"/>
+ <path d="M112 13Q115-21 155-34Q196-21 198 13" fill="#ff6424"/><path d="M125 13Q127-22 155-34Q142-19 142 13" fill="#ff9f50"/><path d="M155-34V-52" stroke="#241533" stroke-width="4"/><circle cx="155" cy="-51" r="4" fill="#241533"/>
+ <path d="M155-50q23 8 32-2q-1 23-32 18" fill="#e6ff53"/>
+</g>
+<g transform="translate(586 292)" stroke="#181534" stroke-width="5" stroke-linejoin="round">
+<g fill="#ffe0a3"><path d="M-62 134H-41V329H-62ZM41 132H62V325H41Z"/><path d="M-57 163L53 265M53 163L-57 265" stroke-width="12"/><path d="M-72 260H72V274H-72Z"/></g>
+<path d="M-89 0V126C-89 158 89 158 89 126V0Z" fill="#fffeeb"/>
+<g clip-path="url(#cylinder)" stroke="none">
+<g id="fillWater"><path class="wave" fill="#47dfff" d="M-230 0q30-14 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0v199h-480Z"/>
+<path fill="#2479ff" d="M-120 25q30-13 60 0t60 0t60 0t60 0v165h-240Z"/>
+<path d="M-60 25v30m0 11v9" stroke="white" stroke-linecap="round" stroke-width="8"/></g>
+<path d="M50-10q22 90 0 170h68V-10" fill="#221353" opacity=".23"/>
+</g>
+<path d="M-89 0V126C-89 158 89 158 89 126V0Z" fill="none"/>
+<path d="M-94 110C-94 144 94 144 94 110V128C94 161-94 161-94 128Z" fill="#ffb667"/>
+<ellipse rx="91" ry="19" fill="#ffde92"/><ellipse rx="65" ry="10" fill="#f58845" stroke-width="2"/>
+<path d="M-77-12V-40H78V-12M-40-40V-17M0-40V-17M39-40V-17" fill="none" stroke-width="3.5"/>
+<path d="M-71 136V226Q-71 240-88 240H-109Q-126 240-126 258V323" fill="none" stroke-width="20"/>
+<path d="M-71 136V226Q-71 240-88 240H-109Q-126 240-126 258V323" fill="none" stroke="#ff773a" stroke-width="11"/>
+</g>
+<path d="M-556 740Q-48 483 285 535Q558 587 945 421V755Z" fill="#79bb37"/>
+<path d="M-908 785Q-497 486-106 580T500 581T970 510V800H-908Z" fill="#cdf745"/>
+<g fill="#19152f"><use href="#bush" x="778" y="572"/><use href="#bush" x="730" y="610"/><use href="#bush" x="657" y="627"/></g>
+<g transform="translate(76 502) rotate(5)">
+<path d="M14 80v74M280 79v67" stroke="#171532" stroke-width="14"/>
+<g transform="skewX(-29)"><path d="M-5 13H334V130H-5Z" fill="#1c1538"/><path d="M0 0H336V117H0Z" fill="url(#panels)" stroke="#181533" stroke-width="7"/>
+<path d="M153 4H215L159 113H96ZM227 4H239L183 113H171Z" fill="white" opacity=".22"/></g>
+<use href="#spark" x="259" y="2" fill="white"/></g>
+<path d="M-950 660Q-712 584-404 658T50 663T583 659T929 560V800H-950Z" fill="#185347"/>
+<path d="M-943 653Q-669 581-425 665T157 674T810 684V797H-943Z" fill="#51ddfa"/>
+<path d="M-943 697Q-669 586-425 684T157 691T810 715V797H-943Z" fill="#4467ee"/>
+<path d="M-840 678Q-730 649-584 670M-352 699q148 38 296 4m123-9q168-46 304 0" stroke="#e0faff" stroke-width="6" stroke-linecap="round" fill="none"/>
+<g fill="#19152f"><use href="#bush" x="753" y="676"/><use href="#bush" x="560" y="733"/><use href="#bush" x="675" y="736"/><use href="#bush" x="780" y="739"/><use href="#bush" x="-738" y="712"/><use href="#bush" x="-655" y="759"/></g>
+<use href="#daisy" transform="translate(699 644) rotate(12) scale(.87)"/><use href="#daisy" transform="translate(615 705) scale(.55)"/><use href="#daisy" transform="translate(-723 680) scale(.72)"/>
+<rect x="-980" y="-5" width="1960" height="780" filter="url(#paper)" opacity=".08" style="mix-blend-mode:multiply" pointer-events="none"/>
+</svg>
+
+<div class="headline">
+<div class="kicker"><span class="burst">✳</span> AMRITA &nbsp;/&nbsp; ETTIMADAI <span class="ksep"></span> ENERGY CONSERVATION DAY</div>
+<h1>Water can wait.<br>Students <span>can’t.<svg viewBox="0 0 300 22" preserveAspectRatio="none"><path d="M3 18Q103-5 291 6Q302 7 290 14Q145 7 9 22Z" fill="#ff602a"/></svg></span></h1>
+<p>One tank. Two hours of pumping. Sunshift finds spare solar power to keep campus water flowing.</p>
+<div class="startrow"><button class="black" id="launch">Try the planner <span>↗</span></button><button id="watch"><span>▶</span> Play the story</button></div>
+</div>
+</div>
+<div class="daystrip"><div class="dayinside"><div class="timegroup"><button id="dayplay" aria-label="Play campus day">▶</button><div><small>26 DEC · SIMULATION</small><strong id="homeclock"></strong></div></div>
+<div class="timeline"><input id="dayhour" type="range" min="0" max="23" step="1" value="11" aria-label="Explore the example day by hour"><div><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div></div>
+<div class="dailyvalues"><div><small>ROOFTOP SOLAR</small><b id="homesun"></b></div><div><small>TANK AT HOUR END</small><b id="hometank"></b></div><div><small>PUMP STATUS</small><b id="homepump"></b></div></div>
+</div></div>
+<div class="below">
+<div class="opening"><div><small>01 &nbsp; / &nbsp; TAKE THE CONTROLS</small><h2>What if<span>…</span></h2></div><p>Give the planner a curveball. Pick a scenario to see how the pump responds on 26 December.</p></div>
+<div class="choices">
+<button data-case="0"><small>01 &nbsp; / &nbsp; LOW TANK</small><b>Everyone’s up.<br>The tank’s low.</b><span>Start with just 5 m³. Can the second fill wait for sunshine?</span><div class="mini"><svg viewBox="0 0 200 180" aria-hidden="true" stroke="#19152c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(12 94 100)"><path d="M91 7Q-17 142 90 159Q205 150 91 7Z" fill="#5fdcff"/><path d="M74 89v10m32-10v10M80 116q10 11 21-1" fill="none"/><path d="M57 96Q57 84 71 68" stroke="white"/></g><path d="M162 23v31m-15-16h30"/></svg></div><em>↗</em></button>
+<button data-case="1"><small>02 &nbsp; / &nbsp; CLOUD BANK</small><b>Clouds crash<br>the party.</b><span>Block the midday sun. Watch the planner weigh its options.</span><div class="mini"><svg viewBox="0 0 200 180" aria-hidden="true" stroke="#19152c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M38 122C-1 110 3 61 44 61C56 14 117 10 133 61C196 49 195 119 158 122Z" fill="#fff9e3"/><g transform="translate(-5 -18)"><path d="M74 89v10m32-10v10M80 116q10 11 21-1" fill="none"/></g><path d="M52 137l-12 18M93 137l-12 18M134 137l-12 18"/></svg></div><em>↗</em></button>
+<button data-case="3"><small>03 &nbsp; / &nbsp; NO SOLAR</small><b>Sun’s out.<br>Panels off.</b><span>Take solar offline. See what happens to grid demand.</span><div class="mini"><svg viewBox="0 0 200 180" aria-hidden="true" stroke="#19152c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M108 9L39 99H85L68 170L165 57H119L143 9Z" fill="#ffec55"/><path d="M35 37l15 10M159 128l22 14M164 108l19 2M54 12l8 18"/></svg></div><em>↗</em></button>
+</div>
+<div class="proof"><div><small>02 &nbsp; / &nbsp; THE 92-DAY REPLAY</small><h2>Did we beat<br>the clock?</h2><button class="black" id="audit">See the evidence ↗</button></div><div><strong id="lift"></strong><h3>less grid electricity than noon</h3><p id="honest"></p></div></div>
+</div></section>
+<main hidden><div class="top"><div><small>AMRITA &nbsp; / &nbsp; ETTIMADAI</small><h1 id="title">Pump planner</h1></div><div class="dates"><button id="prev" aria-label="Previous day">‹</button><input type="date" min="2025-01-01" max="2025-12-31" id="date" aria-label="Simulation date"><button id="next" aria-label="Next day">›</button></div></div>
+
+<section id="planner"><div class="hero"><div class="copy"><small id="badge" class="pill"></small><h2 id="run"></h2><p id="reason"></p><button class="black" id="compare">Compare pump times ↗</button></div></div>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<div class="cols"><article><div class="line"><h3>Hour by hour</h3><div class="toggle" id="signals"><button>Solar</button><button>Load</button><button>Water</button><button>Tank</button></div></div><div id="legend"></div><div id="chart"></div>
+<div class="line"><button id="play">▶ Play</button><input type="range" id="hour" aria-label="Replay hour" min="0" max="23" value="11"><b id="clock"></b></div><div id="read"></div><button class="light" id="detail">See every decision ↓</button></article>
+<article><div class="line"><h3>Shake things up</h3><button id="reset">↺ Reset</button></div>
+<div class="chips" id="scenarios"><button>Low tank</button><button>Cloud bank</button><button>Morning rush</button><button>No solar</button></div>
+<div id="sliders"></div><label>Allow separate runs<input type="checkbox" id="split"></label>
+<details id="guards" open><summary>Operating checks</summary><label>Source water available<input id="source" type="checkbox"></label><label>Valid tank reading<input id="level" type="checkbox"></label><label>Manual override<input id="manual" type="checkbox"></label></details></article></div>
+<article id="log"></article></section>
+<section hidden id="results"></section><section hidden id="lab"></section>
+<section hidden id="how"><article><small>01 / FIELD QUESTION</small><h2>A tank buys time.</h2><p>Can one pump buy 20% less grid electricity than a noon timer while supplying 16,000 litres a day? The motor still uses 12 kWh. Only the energy source changes.</p>
+<h3>Start at the sump. Follow the pipe.</h3><p>Amrita documents pumped sumps at Nachiketha Bhavanam, Vyasamaharshi Bhavanam, the Aerospace Lab and the Civil Lab. Inspect one outlet, confirm a separate non-potable tank and check whether rooftop solar exports occur behind the same meter. This route is a proposal.</p><div id="pipe"></div>
+<h3>Three forecasts feed one controller</h3><div id="architecture"></div>
+<p>The three tree ensembles estimate rooftop generation, other electrical demand and hourly water use. At each hour, model predictive control (MPC) updates the remaining plan. It uses simulated power readings and tank volume. Only the next decision is applied. Power forecast corrections halve with every hour ahead.</p>
+<h3>Why split the fill?</h3><p>Two hours at 8 m³/h supply 16 m³. The planner checks 276 pairs, or 23 consecutive pairs. It projects the tank through each remaining hour under normal demand and an earlier rush. The rush increases weights before 10 am by 25% and rescales the remaining total. Both paths must stay within 4–34 m³. A separate check bounds the next hour’s draw using the simulator’s range of possible demand weights.</p>
+<p>Each pumping hour draws max(0, 6 − max(0, solar − building load)) kWh from the grid. A second start adds a 0.15 kWh equivalent penalty to the ranking only. Reported energy excludes the penalty.</p>
+<h3>When the pump should pause</h3><p>The simulator withholds a recommendation for an unavailable source, invalid level reading, manual override, infeasible plan or simulated tank breach. The checks are simulated inputs. Actual float switches, pressure controls, dry-run protection and operator authority must remain independent.</p>
+<h3>Field trial</h3><p>Log both tank levels, water flow, pressure, pump energy, rooftop output and meter imports and exports at 15-minute intervals. Compare similar days with equal service and closing water levels. Include the current routine, strongest fixed timer and adaptive plan. Check lost export credit, motor starts and interruptions before proceeding.</p>
+<h3>Sources and limits</h3><p><a href="https://www.amrita.edu/unsdg-25/sdg6/sustainable-water-extraction-on-campus/coimbatore/">Amrita’s Coimbatore water report</a> describes the campus facilities. <a href="https://www.amrita.edu/publication/load-management-and-smart-monitoring-for-rooftop-pv-in-academic-building/">Amrita’s rooftop study</a> motivates the meter check. <a href="https://www.sunveyor.com/solar/coimbatore">Sunveyor’s Coimbatore table</a> supplies 12 monthly averages for sunlight and temperature. All hourly values and equipment ratings are simulated. The tree trainer follows the <a href="https://xgboost.readthedocs.io/en/stable/tutorials/model.html">XGBoost regularised tree objective</a> in a custom JavaScript implementation.</p></article></section>
+</main><footer><strong>✳ &nbsp; Energy Conservation Day</strong><span>Student prototype · Simulated data · No hardware control</span><button id="about">About Amrita ↗</button></footer>
+<dialog id="modal"><button id="close" aria-label="Close">×</button><div id="slide"></div></dialog>
+<script src="engine.js"></script><script src="models.js"></script><script src="report.js"></script><script src="app.js"></script><script src="story.js"></script></body></html>
