@@ -20,19 +20,28 @@ $('scores').onclick = () => save('test', report.days);
 $('climate').onclick = () => save('climate', [['month', 'GHI_kWh_m2_day', 'mean_C'], ...Sun.climate.map((a, i) => [i + 1, ...a])]);
 $('weights').onclick = () => { let a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ features: Sun.names, models })], { type: 'application/json' })); a.download = 'sunshift-models.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
 const pages = () => [
-    ['The question', 'Water can wait. Students can’t.', 'Could one campus tank fill up on spare sunshine and still deliver 16,000 litres a day? Our target is 20% less grid electricity for pumping than a noon timer.', '<div class="art"></div>'],
-    ['Ettimadai · field context', '41,195 m³', 'Amrita reports this campus water use in May in its FY 2023–24 account. Our example is a single proposed transfer circuit.', '<div class="big">16 m³<em>Daily pilot volume, simulated</em></div>'],
-    ['Physical system', 'Start at the sump.', 'Start at a documented pumped sump such as Nachiketha Bhavanam. Trace the outlet and verify a separate non-potable tank and a shared electrical meter.', pipe],
+    ['The question', 'Water can wait. Students can’t.', 'Can we pump 16,000 litres a day and buy 20% less grid electricity than a noon timer?', '<div class="art"></div>'],
+    ['Ettimadai · field context', 'Think one tank.', 'Amrita reported 41,195 m³ of campus water use in May of FY 2023–24. We simulate one small circuit where stored water gives the pump a choice of hours.', '<div class="big">16 m³<em>Daily pilot volume, simulated</em></div>'],
+    ['Physical system', 'The tank buys time.', 'A pump moves 8,000 litres an hour from a sump to a tank. Students can draw water even when the pump is off.', pipe],
     ['Energy balance', 'Classrooms get first dibs.', 'Only spare rooftop power offsets pumping. The example motor uses 6 kW for two hours, regardless of timing.', '<div class="equation">10 kW roof − 5 kW load<br> = 5 kW spare<br><strong>1 grid kWh in one hour</strong></div>'],
-    ['Model architecture', 'Sun. Load. Water.', 'Each forecast uses 48 boosted trees trained on simulated January–September data. Hourly control revises the plan using current readings.', flow([['Solar', 'Forecast rooftop kW'], ['Load', 'Estimate other building kW'], ['Water', 'Estimate hourly draw in m³'], ['MPC', 'Replan the remaining hours']])],
+    ['Model architecture', 'Three forecasts. One call.', 'Three models learn from simulated January–September data. Each uses 48 boosted trees. Model predictive control (MPC) updates the schedule every hour.', flow([['Solar', 'Forecast rooftop kW'], ['Load', 'Estimate other building kW'], ['Water', 'Estimate hourly draw in m³'], ['MPC', 'Replan the remaining hours']])],
     ['Control loop', 'The tank gets a veto.', 'Keep 4–34 m³ under two demand profiles. Reject unsafe pairs. Rank the remaining choices by grid energy with a small penalty for an extra start.', route],
     r.blocked ? ['Operating checks', 'Plan paused', r.blocked + '. Leave operation to facilities.', '<div class="big">Hold<em>Review the inputs</em></div>'] : ['Selected day · ' + Sun.iso(p.day), period(r.mpc.slots), 'The first plan was ' + period(r.ahead.slots) + '. The replay reached a minimum of ' + fmt(r.mpc.min) + ' m³. ' + (r.noon.safe ? 'Compare grid demand for the same volume.' : 'Noon would violate the tank limits.'), bars([['MPC', r.mpc.grid], ...(r.ahead.safe ? [['Day ahead', r.ahead.grid]] : []), ...(r.noon.safe ? [['Noon', r.noon.grid]] : [])])],
     ['Separate example · 26 December', 'Running on reserve.', 'From a low tank, run 04:00–05:00 and 12:00–13:00. The first fill protects supply. The second can wait for sunlight.', bars([['Continuous 04:00–06:00', 12], ['Separate runs', 9.522777]])],
     ['Reference test · 92 simulated days', pct(s.mpc, s.noon) + ' less grid energy', 'That’s against noon. We also tested a 10 am timer chosen on training days. Against it, savings fall to ' + pct(s.mpc, s.fixed) + '. The motor still uses 12 kWh each day.', comparison()],
-    ['What changed?', '34 changes of plan.', 'Hourly feedback saved ' + fmt(s.ahead - s.mpc) + ' grid kWh over day-ahead scheduling. On 13 days, the tuned timer beat the controller.', '<div class="big">0%<em>Reduction in total motor energy</em></div>'],
-    ['Field trial', 'One pump. One meter.', 'Confirm that spare solar and a flexible pump share the same meter. Check water delivery, pressure, motor starts and the net bill before expanding.', flow([['Inspect', 'Trace outlets and wiring'], ['Measure', 'Record 15-minute data'], ['Compare', 'Evaluate the tuned timer'], ['Decide', 'Verify service and cost']])]
+    ['What changed?', '' + s.changes + ' days got a rethink.', 'Hourly feedback saved ' + fmt(s.ahead - s.mpc) + ' grid kWh over day-ahead scheduling. The 10 am timer still won on ' + s.loss + ' days.', '<div class="big">12 kWh<em>Same motor energy every day</em></div>'],
+    ['Field trial', 'Next stop, campus.', 'Our simulation beat the noon target. A field trial comes next. Check that the pump and panels share a meter, then compare water service and bills against the 10 am timer.', flow([['Inspect', 'Trace outlets and wiring'], ['Measure', 'Record 15-minute data'], ['Compare', 'Evaluate the tuned timer'], ['Decide', 'Verify service and cost']])]
 ];
-$('about').onclick = () => { slide = -1; $('modal').className = ''; $('modal').style.background = 'white'; $('slide').innerHTML = '<img onerror="this.hidden=true" src="https://etimg.etb2bimg.com/thumb/msid-121182559%2Cwidth-1200%2Cheight-900%2Cresizemode-4/.jpg" alt="Amrita Vishwa Vidyapeetham"><img onerror="this.hidden=true" src="https://static.wixstatic.com/media/17dae6_94ad4b64120145c8955526372755ca20~mv2.jpg/v1/fill/w_980%2Ch_551%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/17dae6_94ad4b64120145c8955526372755ca20~mv2.jpg" alt="Amma"><h3>Amrita Vishwa Vidyapeetham</h3><p>Ettimadai, Coimbatore · Energy Conservation Day</p>Chancellor Mata Amritanandamayi Devi (Amma). Independent student demonstration. <a href="https://www.amrita.edu/">University</a> · <a href="https://www.amma.ch/">Portrait source</a> · <a href="https://education.economictimes.indiatimes.com/news/amrita-vishwa-vidyapeetham-announces-aeee-2025-results-and-commences-csap-2025-counselling-process/121182559">Logo source</a>'; $('modal').showModal(); };
+$('about').onclick = () => {
+    slide = -1;
+    $('modal').setAttribute('aria-label', 'About Sunshift');
+    stopDay();
+    stop();
+    $('modal').className = 'projectInfo';
+    $('modal').style.background = '#fffdf1';
+    $('slide').innerHTML = '<small>ENERGY CONSERVATION DAY · AMRITA ETTIMADAI</small><h2>Meet Sunshift.</h2><p>Built by Nirmal, Dheeraj and Meera S Raj from AID-A.</p><p>This student simulation uses synthetic hourly data. The 92-day test measures grid electricity used for pumping. Campus savings still need a field trial.</p><a href="https://github.com/nirmal-a-r/sunshift" target="_blank" rel="noopener">Source code ↗</a> &nbsp; <a href="https://github.com/nirmal-a-r/sunshift/blob/main/docs/guide.pdf" target="_blank" rel="noopener">Study guide ↗</a>';
+    $('modal').showModal();
+};
 function show(i) {
     let list = pages();
     slide = i;
@@ -40,12 +49,18 @@ function show(i) {
     if (i === 0)
         tag = 'The challenge';
     $('modal').className = 'story tone' + i % 5 + (i === 0 ? ' introStory' : '');
-    $('slide').innerHTML = '<div class="progress">' + list.map((_, j) => '<button aria-label="Slide ' + (j + 1) + '" data-j="' + j + '" class="' + (j <= i ? 'lit' : '') + '"></button>').join('') + '</div><div class="storytop">SUNSHIFT &nbsp; / &nbsp; AMRITA ETTIMADAI &nbsp; · &nbsp; ' + (i + 1) + ' / ' + list.length + '</div><div class="spread"><div><small>' + tag.toUpperCase() + '</small><h2>' + title + '</h2><p>' + desc + '</p></div><div class="graphic">' + art + '</div></div><div class="line"><button id="left">' + (i ? '← Back' : 'Close') + '</button><button id="jump">' + (i == 8 ? 'Forecast lab' : 'Open planner') + '</button><button class="black" id="right">' + (i == list.length - 1 ? 'Finish' : 'Next →') + '</button></div>';
+    $('slide').innerHTML = '<div class="progress">' + list.map((_, j) => '<button aria-label="Slide ' + (j + 1) + '" data-j="' + j + '" class="' + (j <= i ? 'lit' : '') + '"></button>').join('') + '</div><div class="storytop">SUNSHIFT &nbsp; / &nbsp; AID-A &nbsp; · &nbsp; ' + (i + 1) + ' / ' + list.length + '</div><div class="spread"><div><small>' + tag.toUpperCase() + '</small><h2>' + title + '</h2><p>' + desc + '</p>' + (i === 0 || i === list.length - 1 ? '<div class="byline"><b>AID-A</b> Nirmal · Dheeraj · Meera S Raj</div>' : '') + '</div><div class="graphic">' + art + '</div></div><div class="line"><button id="left">' + (i ? '← Back' : 'Close') + '</button><button id="jump">' + (i === 8 ? '92-day test' : i === 7 ? 'Try low tank' : 'Open planner') + '</button><button class="black" id="right">' + (i == list.length - 1 ? 'Finish' : 'Next →') + '</button></div>';
     $('slide').querySelectorAll('[data-j]').forEach(e => e.onclick = () => show(+e.dataset.j));
     $('left').onclick = () => i ? show(i - 1) : $('modal').close();
     $('right').onclick = () => i == list.length - 1 ? $('modal').close() : show(i + 1);
-    $('jump').onclick = () => { $('modal').close(); i == 8 ? view(2) : view(0); };
+    $('jump').onclick = () => { $('modal').close(); i === 8 ? view(2) : i === 7 ? launch(0) : view(0); };
     $('modal').scrollTop = 0;
+    $('modal').setAttribute('aria-label', 'Slide ' + (i + 1) + ' of ' + list.length + '. ' + tag);
+    for (const button of $('slide').querySelectorAll('[data-j]')) {
+        button.title = list[button.dataset.j][0];
+        button.setAttribute('aria-label', button.getAttribute('aria-label') + ' · ' + button.title);
+    }
+    if ($('modal').open) $('right').focus({preventScroll:true});
 }
 $('present').onclick = () => { $('modal').removeAttribute('style'); stop(); show(0); $('modal').showModal(); };
 $('close').onclick = () => $('modal').close();
@@ -96,7 +111,7 @@ function landing() {
     document.body.classList.add('atHome');
     $('home').hidden = false;
     document.querySelector('main').hidden = true;
-    document.querySelectorAll('nav button').forEach(el => el.className = '');
+    setPage(-1);
     $('menu').setAttribute('aria-expanded', 'false');
     drawDay();
     window.scrollTo(0, 0);
@@ -118,5 +133,34 @@ $('lift').textContent = pct(s.mpc, s.noon);
 $('honest').textContent = 'Against a smarter 10 am timer, the saving was ' + pct(s.mpc, s.fixed) + '. Both comparisons use simulated data. The pump still uses 12 kWh a day.';
 document.addEventListener('keydown', e => { if (e.key === 'Escape')
     $('menu').setAttribute('aria-expanded', 'false'); });
+const destinations = ['home', ...sections];
+const labels = ['Home', 'Planner', 'Compare', '92-day test', 'How it works', 'Play the story'];
+function setPage(index) {
+    const hash = '#/' + destinations[index + 1];
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    document.title = labels[index + 1] + ' · Sunshift';
+    for (const button of document.querySelectorAll('nav button')) {
+        const current = Number(button.dataset.view) === index;
+        button.classList.toggle('active', current);
+        if (current) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+    }
+    if (index < 0) return;
+    $('previousView').textContent = '← ' + labels[index];
+    $('nextView').textContent = labels[index + 2] + ' →';
+    $('previousView').onclick = () => view(index - 1);
+    $('nextView').onclick = () => index === 3 ? $('present').click() : view(index + 1);
+}
+function restorePage() {
+    if ($('modal').open) $('modal').close();
+    const index = Math.max(0, destinations.indexOf(location.hash.slice(2)));
+    history.replaceState(null, '', '#/' + destinations[index]);
+    view(index - 1);
+}
+document.addEventListener('click', event => {
+    if (!event.target.closest('#menu')) $('menu').setAttribute('aria-expanded', 'false');
+});
+history.scrollRestoration = 'manual';
+window.addEventListener('hashchange', restorePage);
 update();
-landing();
+restorePage();

@@ -21,6 +21,9 @@ for (let k of switches)
     $(k).onchange = e => { p[k] = e.target.checked; update(); };
 function stop() { clearInterval(timer); timer = null; $('play').textContent = '▶ Play'; }
 function view(i) {
+    if (i === -1) return landing();
+    stop();
+    setPage(i);
     if (typeof stopDay === 'function')
         stopDay();
     document.body.classList.remove('atHome');
@@ -29,13 +32,13 @@ function view(i) {
     $('menu').setAttribute('aria-expanded', 'false');
     v = i;
     sections.forEach((k, j) => $(k).hidden = i !== j);
-    document.querySelectorAll('nav button').forEach((el, j) => el.className = i === j ? 'active' : '');
-    $('title').textContent = ['Pump planner', 'Same water. Different timing.', 'Forecast lab', 'How it works'][i];
+
+    $('title').textContent = ['Pump planner', 'Compare schedules', 'The 92-day test', 'How it works'][i];
     document.querySelector('.dates').hidden = i >= 2;
     update();
     window.scrollTo(0, 0);
 }
-document.querySelectorAll('nav button').forEach((el, i) => el.onclick = () => view(i));
+document.querySelectorAll('nav button').forEach((el, i) => el.onclick = () => view(Number(el.dataset.view)));
 $('compare').onclick = () => view(1);
 $('prev').onclick = () => { p.day = p.day == 1 ? 365 : p.day - 1; update(); };
 $('next').onclick = () => { p.day = p.day % 365 + 1; update(); };

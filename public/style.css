@@ -627,3 +627,72 @@ to{transform:none}
 }
 
 
+
+/* Navigation and campus credits */
+#navigation{gap:3px}
+#navigation button{padding:11px 15px}
+.atHome #navigation .active{background:#fff9;color:#191828}
+#navigation button:hover{color:#191828;background:#fffdf1}
+.byline{display:flex;align-items:center;gap:12px;font:600 clamp(13px,1.04vw,18px) "Segoe UI",sans-serif;margin-top:1.55em;letter-spacing:.01em}
+.byline b{background:#dbff51;color:#191828;border-radius:7px;padding:.3em .65em;font:bold .93em monospace;transform:rotate(-4deg)}
+#continue{display:flex;align-items:center;justify-content:space-between;margin:30px 0;gap:8px}
+#previousView{border:1px solid #191828}
+.projectInfo{max-width:min(540px,92vw);padding:44px 32px}
+.projectInfo h2{font-size:42px;margin:20px 0}
+.projectInfo p{line-height:1.5}
+.projectInfo a{color:#5534be;font-weight:bold}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #6b42ed;outline-offset:3px}
+#poster .headline p{max-width:min(27em,86%);text-wrap:pretty}
+.story.introStory .spread{display:grid;grid-template-columns:1.18fr 1fr}
+.introStory .graphic{display:block}
+.introStory .art{background-position:85% center;aspect-ratio:1.12;border-radius:50% 50% 5% 5%;background-color:#e1d6ff}
+.story.introStory .spread h2{font-size:min(5.72vw,11vh)}
+.story.introStory .spread p{font-size:clamp(18px,1.8vw,30px)}
+.story .byline{font-size:clamp(14px,1.3vw,21px)}
+.story .graphic:before{display:none}
+.story .graphic>div:not(.art,.route){transform:none}
+.story .graphic .route>div{padding:clamp(8px,1.45vh,19px)}
+.story .graphic .route b,.story .graphic .route span{font-size:clamp(14px,1.22vw,22px)}
+.story .graphic .route>div:after{content:"↓";line-height:20px}
+.story .progress button{min-height:24px}
+.story .progress button:hover{background-color:#fff6}
+.story .line button{min-height:42px}
+.story .spread h2{font-size:min(5.5vw,10vh)}
+@media(max-width:1120px){
+#navigation button{padding:11px 10px}
+#poster .headline p{font-size:18px}
+.byline{margin-top:16px}
+}
+@media(max-width:940px){
+#navigation button{padding:14px}
+.atHome #navigation button.active{background:#e6e2fa}
+#poster .headline p{font-size:16px}
+#poster .byline{font-size:12px}
+}
+@media(max-width:760px){
+.story.introStory .spread{display:flex}
+.story .spread h2,.story.introStory .spread h2{font-size:clamp(32px,9vw,58px)}
+.story .graphic .route b,.story .graphic .route span{font-size:13px}
+.story .graphic .route>div{grid-template-columns:21px 1fr 1.65fr}
+.story .graphic .route>div:after{line-height:17px}
+.story .line{gap:4px;flex-wrap:nowrap}
+.story .line button{font-size:12px;padding:7px 10px}
+.story .byline{font-size:13px}
+#continue button{font-size:13px;padding:12px}
+}
+@media(max-width:740px){
+#poster{height:calc(325px + 107vw)}
+#poster .headline p{max-width:98%}
+#poster .headline .byline{gap:8px}
+}
+@media(max-width:380px){#poster{height:calc(350px + 107vw)}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+
+.story .graphic .route>div:last-child:after{content:none}
+#how details{border-top:1px solid #dedde7;margin:0;padding:18px 0}
+#how summary{font-size:clamp(17px,1.5vw,23px);letter-spacing:-.03em;cursor:pointer}
+#how details[open] summary{color:#5134af}
+#how p{max-width:80ch}
+@media(min-width:1121px){#poster .headline{padding-top:clamp(42px,4vw,75px)}}
+@media(min-width:741px) and (max-width:940px){#poster .fly{translate:120px -25px}}
+@media(max-width:740px){#poster .headline{padding-top:25px}}
